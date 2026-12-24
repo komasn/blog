@@ -5,7 +5,7 @@ title: PostList
   {% for category in site.categories %}
     <section class="category-block" data-count="{{ category[1].size }}">
       {% assign sorted_posts = category[1] | sort: 'date' | reverse %}
-      <h3>{{ category[0] }}</h3>
+      <h3>{{ category[0] }} <span class="count-badge">{{ category[1].size }}件</span></h3>
       <ul>
         {% for post in sorted_posts limit: 5 %}
           <li>
@@ -16,7 +16,7 @@ title: PostList
       </ul>
       {% if category[1].size > 5 %}
         <p>
-          <a href="{{ '/categories.html' | relative_url }}#{{ category[0] | slugify }}">and more</a>
+          <a href="{{ '/categories.html' | relative_url }}#cat-{{ category[0] | slugify: 'raw' }}">and more</a>
         </p>
       {% endif %}
     </section>

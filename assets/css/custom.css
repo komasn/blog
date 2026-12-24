@@ -188,3 +188,262 @@ body {
     max-height: 150px !important;
   }
 }
+
+
+/* Navigation improvements */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.site-nav a {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.site-nav a:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Home bottom links */
+.home-more-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.home-more-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  background: #fff;
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+.home-more-link:hover {
+  background: #f5f5f5;
+}
+
+/* Jump pills (Archive & Categories index) */
+.jump-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 24px;
+}
+
+.jump-pill {
+  display: inline-block;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #333;
+  text-decoration: none;
+  border: 1px solid #e2e2e2;
+}
+
+.jump-pill:hover {
+  background: #e6e6e6;
+}
+
+.count-badge {
+  font-size: 0.8em;
+  font-weight: normal;
+  color: #666;
+}
+
+/* Archive & Search list */
+.archive-year {
+  margin-bottom: 28px;
+}
+
+.archive-month {
+  margin: 16px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.archive-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 16px;
+}
+
+.archive-item {
+  padding: 8px 0;
+  border-bottom: 1px dashed #ececec;
+}
+
+.archive-item-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.archive-date {
+  font-size: 0.85em;
+  color: #6b6b6b;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.archive-title {
+  font-weight: 500;
+}
+
+.archive-cats {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Search controls */
+.search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.search-input {
+  flex: 1 1 240px;
+  padding: 8px 12px;
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.search-select {
+  flex: 0 1 220px;
+  padding: 8px 10px;
+  font-size: 0.95em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.search-status {
+  font-size: 0.9em;
+  color: #666;
+  margin: 8px 0 14px;
+}
+
+.search-empty {
+  color: #666;
+  padding: 12px 0;
+}
+
+/* Post previous/next navigation */
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 28px 0 20px;
+  padding: 14px 0;
+  border-top: 1px solid #e6e6e6;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.post-nav-item {
+  flex: 1 1 45%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.post-nav-next {
+  text-align: right;
+}
+
+.post-nav-label {
+  font-size: 0.8em;
+  color: #666;
+}
+
+/* Related posts */
+.related-posts {
+  margin: 20px 0 10px;
+  padding: 14px 16px;
+  background: #fafafa;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+}
+
+.related-posts h3 {
+  margin-top: 0;
+  font-size: 1.05em;
+}
+
+.related-posts ul {
+  margin: 8px 0;
+  padding-left: 18px;
+}
+
+.related-date {
+  font-size: 0.85em;
+  color: #6b6b6b;
+  margin-left: 6px;
+}
+
+.related-more {
+  margin: 8px 0 0;
+  font-size: 0.9em;
+}
+
+/* Sidebar search & navigation */
+.sidebar-search {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.sidebar-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.sidebar-search button {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #f5f5f5;
+  cursor: pointer;
+  font-size: 0.85em;
+}
+
+.sidebar-search button:hover {
+  background: #e6e6e6;
+}
+
+.sidebar-list {
+  margin: 6px 0 14px;
+  padding-left: 18px;
+  font-size: 0.9em;
+}
+
+.sidebar-more {
+  font-size: 0.85em;
+  margin: -6px 0 18px;
+}
+
+@media (max-width: 600px) {
+  .post-nav {
+    flex-direction: column;
+  }
+  .post-nav-next {
+    text-align: left;
+  }
+}

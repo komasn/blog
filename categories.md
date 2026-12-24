@@ -1,11 +1,19 @@
 ---
 title: Categories
 ---
+<h2>カテゴリ別一覧</h2>
+
+<div class="jump-pills" id="category-index">
+  {% for category in site.categories %}
+    <a class="jump-pill" data-count="{{ category[1].size }}" href="#cat-{{ category[0] | slugify: 'raw' }}">{{ category[0] }} ({{ category[1].size }})</a>
+  {% endfor %}
+</div>
+
 <div class="category-list">
   {% for category in site.categories %}
     {% assign sorted_posts = category[1] | sort: 'date' | reverse %}
-    <section class="category-block" id="{{ category[0] | slugify }}" data-count="{{ category[1].size }}">
-      <h3>{{ category[0] }}</h3>
+    <section class="category-block" id="cat-{{ category[0] | slugify: 'raw' }}" data-count="{{ category[1].size }}">
+      <h3>{{ category[0] }} <span class="count-badge">{{ category[1].size }}件</span></h3>
       <ul>
         {% for post in sorted_posts %}
           <li>
@@ -20,17 +28,22 @@ title: Categories
 
 <script>
   (function () {
-    var container = document.querySelector('.category-list');
-    if (!container) return;
-    var blocks = Array.prototype.slice.call(
-      container.querySelectorAll('.category-block')
-    );
-    blocks
-      .sort(function (a, b) {
-        return Number(b.dataset.count) - Number(a.dataset.count);
-      })
-      .forEach(function (block) {
-        container.appendChild(block);
-      });
+    function sortByCount(containerSelector, itemSelector) {
+      var container = document.querySelector(containerSelector);
+      if (!container) return;
+      var items = Array.prototype.slice.call(
+        container.querySelectorAll(itemSelector)
+      );
+      items
+        .sort(function (a, b) {
+          return Number(b.dataset.count) - Number(a.dataset.count);
+        })
+        .forEach(function (item) {
+          container.appendChild(item);
+        });
+    }
+
+    sortByCount('#category-index', '.jump-pill');
+    sortByCount('.category-list', '.category-block');
   })();
 </script>

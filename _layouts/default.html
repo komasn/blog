@@ -30,8 +30,10 @@
       </div>
     </header>
     <nav class="site-nav">
-      <a href="/blog">Home</a>
-      <a href="/blog/list.html">|List</a>
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ '/archive.html' | relative_url }}">Archive</a>
+      <a href="{{ '/categories.html' | relative_url }}">Categories</a>
+      <a href="{{ '/search.html' | relative_url }}">Search</a>
     </nav>
     <div id="content-wrapper">
       <div class="inner clearfix">
@@ -41,13 +43,92 @@
             <div class="post-categories">
               <span class="post-categories-label">カテゴリ:</span>
               {% for category in page.categories %}
-                <a class="post-category" href="{{ '/categories.html' | relative_url }}#{{ category | slugify }}">{{ category }}</a>
+                <a class="post-category" href="{{ '/categories.html' | relative_url }}#cat-{{ category | slugify: 'raw' }}">{{ category }}</a>
               {% endfor %}
             </div>
+          {% endif %}
+
+          {% if page.previous or page.next %}
+            <nav class="post-nav" aria-label="前後の記事">
+              <div class="post-nav-item post-nav-prev">
+                {% if page.previous %}
+                  <span class="post-nav-label">← 前の記事</span>
+                  <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a>
+                {% endif %}
+              </div>
+              <div class="post-nav-item post-nav-next">
+                {% if page.next %}
+                  <span class="post-nav-label">次の記事 →</span>
+                  <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a>
+                {% endif %}
+              </div>
+            </nav>
+          {% endif %}
+
+          {% if page.categories and page.categories.size > 0 %}
+            {% assign primary_cat = page.categories[0] %}
+            {% assign related_posts = site.categories[primary_cat] | sort: 'date' | reverse %}
+            {% assign shown_count = 0 %}
+            <section class="related-posts">
+              <h3>「{{ primary_cat }}」の他の記事</h3>
+              <ul>
+                {% for rpost in related_posts %}
+                  {% if rpost.url != page.url and shown_count < 5 %}
+                    <li>
+                      <a href="{{ rpost.url | relative_url }}">{{ rpost.title }}</a>
+                      <span class="related-date">{{ rpost.date | date: "%Y-%m-%d" }}</span>
+                    </li>
+                    {% assign shown_count = shown_count | plus: 1 %}
+                  {% endif %}
+                {% endfor %}
+              </ul>
+              <p class="related-more">
+                <a href="{{ '/categories.html' | relative_url }}#cat-{{ primary_cat | slugify: 'raw' }}">「{{ primary_cat }}」の記事一覧を見る →</a>
+              </p>
+            </section>
           {% endif %}
         </section>
 
         <aside id="sidebar">
+          <h3>記事を探す</h3>
+          <form class="sidebar-search" action="{{ '/search.html' | relative_url }}" method="get">
+            <input type="search" name="q" placeholder="キーワード検索..." aria-label="記事を検索">
+            <button type="submit">検索</button>
+          </form>
+
+          <h4>年別アーカイブ</h4>
+          {% assign sidebar_years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+          <ul class="sidebar-list">
+            {% for year in sidebar_years %}
+              <li><a href="{{ '/archive.html' | relative_url }}#year-{{ year.name }}">{{ year.name }}年 ({{ year.items.size }})</a></li>
+            {% endfor %}
+          </ul>
+
+          <h4>主要カテゴリ</h4>
+          <ul class="sidebar-list" id="sidebar-categories">
+            {% for category in site.categories %}
+              <li data-count="{{ category[1].size }}">
+                <a href="{{ '/categories.html' | relative_url }}#cat-{{ category[0] | slugify: 'raw' }}">{{ category[0] }} ({{ category[1].size }})</a>
+              </li>
+            {% endfor %}
+          </ul>
+          <p class="sidebar-more"><a href="{{ '/categories.html' | relative_url }}">すべてのカテゴリ →</a></p>
+          <script>
+            (function () {
+              var list = document.getElementById('sidebar-categories');
+              if (!list) return;
+              var items = Array.prototype.slice.call(list.children);
+              items
+                .sort(function (a, b) {
+                  return Number(b.dataset.count) - Number(a.dataset.count);
+                })
+                .forEach(function (item, idx) {
+                  if (idx >= 10) item.style.display = 'none';
+                  list.appendChild(item);
+                });
+            })();
+          </script>
+
           <h3>About</h3>
           <p>独楽鼠吾郎（こまねずみごろー）一家のブログへようこそ。<br>
           転職2回、朝から晩までこまねずみのように働いても給与少なし。<br>

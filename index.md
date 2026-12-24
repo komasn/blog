@@ -1,5 +1,5 @@
 <div class="post-cards">
-  {% for post in site.posts limit:5 %}
+  {% for post in site.posts limit:10 %}
     <div class="post-card" aria-label="{{ post.title }}">
       <a class="post-card-link" href="{{ post.url | relative_url }}">
         <div class="post-card-thumb">
@@ -48,7 +48,7 @@
       {% if post.categories %}
         <div class="post-card-categories">
           {% for category in post.categories %}
-            <a class="post-category" href="{{ '/categories.html' | relative_url }}#{{ category | slugify }}">{{ category }}</a>
+            <a class="post-category" href="{{ '/categories.html' | relative_url }}#cat-{{ category | slugify: 'raw' }}">{{ category }}</a>
           {% endfor %}
         </div>
       {% endif %}
@@ -57,6 +57,8 @@
   {% endfor %}
 </div>
 
-<p>
-  <a href="{{ '/list.html' | relative_url }}">and more</a>
-</p>
+<div class="home-more-links">
+  <a class="home-more-link" href="{{ '/archive.html' | relative_url }}">すべての記事を見る（アーカイブ）</a>
+  <a class="home-more-link" href="{{ '/categories.html' | relative_url }}">カテゴリから探す</a>
+  <a class="home-more-link" href="{{ '/search.html' | relative_url }}">キーワードで検索</a>
+</div>
